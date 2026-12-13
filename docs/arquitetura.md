@@ -1,6 +1,8 @@
 # Arquitetura e formato
 
-O editor v1.2 é uma aplicação estática de HTML, CSS e JavaScript, sem dependências de instalação. A página carrega scripts clássicos em sequência; eles compartilham o estado do mapa no navegador.
+O editor v1.3 é uma aplicação estática de HTML, CSS e JavaScript, sem dependências de instalação. A página carrega scripts clássicos em sequência; eles compartilham o estado do mapa no navegador.
+
+A v1.3 armazena metadados e mapas em registros separados no IndexedDB. A lista de projetos lê apenas metadados; o mapa selecionado é carregado sob demanda. O limite de armazenamento da origem continua compartilhado.
 
 ## Componentes
 

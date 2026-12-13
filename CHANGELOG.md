@@ -1,5 +1,12 @@
 # Histórico
 
+## 1.3 — gestão de projetos
+
+- Tela inicial para criar, selecionar, renomear e excluir projetos.
+- Armazenamento separado por projeto em IndexedDB, com carregamento sob demanda.
+- Cópia opcional do mapa salvo pela versão anterior na mesma origem.
+- Proteção contra edição simultânea quando o navegador oferece Web Locks.
+
 ## 1.2 — protótipo modular
 
 - Editor separado em HTML, CSS e módulos JavaScript.
