@@ -1,43 +1,35 @@
 # Azimute — Visual Game Authoring Toolkit
 
-**Estado: experimental / pré-alpha.** Ferramenta de autoria visual para jogos 2D e 2.5D orientados a cenas ilustradas, geometria semântica, eventos e módulos de comportamento.
+**Estado: experimental / pré-alpha.** Azimute é um editor visual de mapas e autoria narrativa para jogos 2D e 2.5D baseados em cenas ilustradas. Nasceu durante o desenvolvimento de *Gatinho a Passeio*, mas pode servir a outros projetos.
 
-## Visão
+A versão 1.2 está em [Azimute-v1.2/](Azimute-v1.2/): permite organizar cenas, marcar áreas, conectar portais, descrever narrativa e lógica, importar recursos e exportar projetos JSON. O editor produz dados declarativos; um jogo ou runtime precisa interpretá-los. Não há runtime independente ou SDK público nesta versão.
 
-Reduzir a distância entre uma ilustração e um ambiente jogável. O autor importa a arte, marca regiões, conecta cenas, descreve regras e exporta um projeto declarativo. Um runtime independente deverá interpretar esse projeto. Não pretendemos substituir motores 3D generalistas.
+## Começar
 
-O projeto nasceu durante a produção de *Gatinho a Passeio*, mas não é restrito a esse jogo. Aventuras, investigação, atividades educacionais e visitas virtuais são aplicações candidatas.
+É necessário apenas um navegador moderno. Na raiz do repositório:
 
-## Estado da entrega
+```sh
+python3 -m http.server 8080
+```
 
-A base histórica monolítica v1.1 está em `legacy/azimute-v1.1.html`. A v1.2 modular existe como pacote local, mas sua publicação integral neste repositório está pendente; a documentação descreve explicitamente essa versão. Runtime, SDK público, exportador executável e integração VLG são propostas, não funcionalidades entregues.
+Acesse <http://localhost:8080/Azimute-v1.2/>. Use **Configuração** para importar imagens, framepages, módulos como texto e cenas; adicione cenários ao mapa e exporte em **Baixar mapa.json**. Consulte o [guia da v1.2](Azimute-v1.2/README.md) para os detalhes e limitações.
 
-| Componente | Estado |
-|---|---|
-| Editor espacial, portais, histórico e narrativa básica | Protótipo v1.1 |
-| Importadores, framepages e lógica estruturada | Protótipo local v1.2 |
-| Runtime, SDK e exportador | Planejado |
+A biblioteca predefinida referencia imagens do jogo que não acompanham o repositório. Para usá-las, copie as pastas `praças/` e `v0/` do Covil Jogos para dentro de `Azimute-v1.2/`. Também é possível importar imagens próprias. O exemplo [cena.json](Azimute-v1.2/examples/cena.json) depende de uma dessas imagens.
 
-## Primeiros passos
+O editor salva automaticamente no armazenamento local do navegador, sujeito a limites de espaço e à origem (endereço e porta). Exporte backups em JSON, especialmente antes de mudar de endereço. Imagens importadas são incorporadas ao projeto e podem aumentar bastante o arquivo.
 
-Para executar a base histórica: clone o repositório, execute `python3 -m http.server 8080 --directory legacy` e abra `http://localhost:8080/azimute-v1.1.html`. As imagens originais do jogo não acompanham o código; copie os diretórios `praças/` e `v0/` para junto do HTML. Faça backup dos JSONs existentes. A origem do navegador determina o armazenamento local.
+## Estrutura
 
-## Documentação
+- [Azimute-v1.2/](Azimute-v1.2/): editor modular, exemplo de cena e exemplo de módulo.
+- [legacy/azimute-v1.1.html](legacy/azimute-v1.1.html): versão histórica independente.
+- [Arquitetura e formato](docs/arquitetura.md): organização, dados e integração.
+- [Roteiro](ROADMAP.md): possibilidades futuras, sem compromisso de implementação.
+- [Histórico](CHANGELOG.md): versões presentes neste repositório.
 
-- [Arquitetura](docs/architecture.md)
-- [Guia de autoria](docs/authoring.md)
-- [Formato de projeto v1](specs/project-v1.md)
-- [Proposta de API de módulos](specs/module-api-draft.md)
-- [Runtime — desenho preliminar](runtime/README.md)
-- [Segurança](SECURITY.md)
-- [Roteiro](ROADMAP.md)
-- [Contribuição](CONTRIBUTING.md)
-- [Histórico](CHANGELOG.md)
+## Limitações e segurança
 
-## Princípios
-
-Local-first, portabilidade, separação entre dados e código, IDs estáveis, comportamento declarativo, módulos explícitos e compatibilidade documentada. Integração com COVIL/Jogai será opcional. Nenhuma dependência operacional desses serviços é pressuposta.
+A v1.2 é um protótipo: a validação não cobre todas as referências da lógica, e importação ou duplicação de cenas pode exigir ajuste manual de referências textuais. Os módulos são armazenados como texto e não são executados pelo editor. O projeto não fornece servidor nem upload remoto. Confira dados e comportamento no motor de destino e mantenha backups.
 
 ## Licença
 
-Licença ainda não definida pelo titular. A visibilidade pública do repositório não equivale a uma licença de redistribuição ou uso comercial.
+Ainda não definida pelo titular. A visibilidade pública do repositório não concede, por si só, licença de redistribuição ou uso comercial.

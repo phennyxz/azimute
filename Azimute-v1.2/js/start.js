@@ -1,0 +1,1 @@
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&saved.version===1&&Array.isArray(saved.nodes)&&Array.isArray(saved.edges))state=saved}catch{}lastSnapshot=JSON.stringify(state);createLibrary();render();historyButtons();
