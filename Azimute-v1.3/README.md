@@ -28,3 +28,9 @@ Em navegadores com Web Locks, uma segunda aba não pode abrir ou excluir simulta
 
 ## Limites
 Editor declarativo, sem simulação de física ou execução de cutscenes/módulos. A auditoria legada não verifica integralmente referências da nova lógica. A execução e a disponibilidade de armazenamento dependem do navegador. Faça backup antes de usar em produção.
+
+## Referências de profundidade
+
+Em **Áreas** de uma cena, marque duas áreas com o papel **Referência de profundidade**: uma próxima e outra ao fundo. Em cada área, ajuste **Escala de profundidade (%)** em Lógica e parâmetros estruturados; por exemplo, 100 para a frente e 50 para o fundo. A escala deve ser maior que zero. As áreas podem ser ajustadas pelas quinas e ficam salvas no JSON como `role: "depthReference"` e `logic.params.scalePercent`.
+
+O motor do jogo deve usar a coordenada vertical do centro de cada área como referência e interpolar linearmente a escala pela posição vertical dos pés da entidade, limitando o resultado às escalas das duas referências. As referências precisam ter centros em alturas diferentes. A escala é relativa ao tamanho original do sprite: 100% mantém o tamanho, 50% reduz pela metade. O editor registra os dados; não simula nem aplica essa escala.
